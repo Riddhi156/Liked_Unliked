@@ -1,0 +1,261 @@
+/* ── Card Component Styles ── */
+
+.card {
+  position: relative;
+  width: 320px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease;
+  animation: cardFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(139, 92, 246, 0.2);
+  border-color: rgba(139, 92, 246, 0.35);
+}
+
+.card--liked {
+  border-color: rgba(244, 63, 94, 0.3);
+}
+
+.card--liked:hover {
+  box-shadow: 0 20px 50px rgba(244, 63, 94, 0.2);
+  border-color: rgba(244, 63, 94, 0.5);
+}
+
+.card--disliked {
+  border-color: rgba(148, 163, 184, 0.3);
+  opacity: 0.7;
+}
+
+.card--disliked:hover {
+  opacity: 1;
+  box-shadow: 0 20px 50px rgba(148, 163, 184, 0.15);
+}
+
+/* Stagger animation for cards */
+.card:nth-child(1)  { animation-delay: 0.03s; }
+.card:nth-child(2)  { animation-delay: 0.06s; }
+.card:nth-child(3)  { animation-delay: 0.09s; }
+.card:nth-child(4)  { animation-delay: 0.12s; }
+.card:nth-child(5)  { animation-delay: 0.15s; }
+.card:nth-child(6)  { animation-delay: 0.18s; }
+.card:nth-child(7)  { animation-delay: 0.21s; }
+.card:nth-child(8)  { animation-delay: 0.24s; }
+.card:nth-child(9)  { animation-delay: 0.27s; }
+.card:nth-child(10) { animation-delay: 0.30s; }
+.card:nth-child(n+11) { animation-delay: 0.33s; }
+
+/* Gradient Visual / Hero */
+.card__visual {
+  height: 130px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.card__icon {
+  font-size: 3rem;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card:hover .card__icon {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+/* Body */
+.card__body {
+  padding: 1.2rem 1.4rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.card__category {
+  font-family: "Inter", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.1);
+  padding: 0.2rem 0.65rem;
+  border-radius: 50px;
+  align-self: flex-start;
+}
+
+.card__title {
+  font-family: "Inter", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card__description {
+  font-family: "Inter", sans-serif;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin: 0;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Footer */
+.card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Action buttons container */
+.card__actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* Base button style */
+.card__btn {
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--surface);
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.card__btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(139, 92, 246, 0.4);
+  color: var(--text);
+}
+
+.card__btn:active {
+  transform: translateY(0px) scale(0.97);
+}
+
+/* Like button active */
+.card__btn--liked-active {
+  background: linear-gradient(135deg, #f43f5e, #e11d48);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 3px 12px rgba(244, 63, 94, 0.3);
+}
+
+.card__btn--liked-active:hover {
+  box-shadow: 0 6px 20px rgba(244, 63, 94, 0.45);
+  color: #fff;
+}
+
+/* Dislike button active */
+.card__btn--disliked-active {
+  background: linear-gradient(135deg, #64748b, #475569);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 3px 12px rgba(100, 116, 139, 0.3);
+}
+
+.card__btn--disliked-active:hover {
+  box-shadow: 0 6px 20px rgba(100, 116, 139, 0.45);
+  color: #fff;
+}
+
+.card__btn-icon {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.card__btn-text {
+  line-height: 1;
+}
+
+/* Read more link */
+.card__read-more {
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #8b5cf6;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  padding: 0.4rem 0;
+  white-space: nowrap;
+}
+
+.card__read-more:hover {
+  color: #a78bfa;
+  text-decoration: underline;
+}
+
+/* Pop animation on click */
+.card__btn--pop {
+  animation: buttonPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Animations */
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes buttonPop {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.9); }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card {
+    width: 100%;
+    max-width: 400px;
+  }
+}

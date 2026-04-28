@@ -1,0 +1,248 @@
+/* ── Header Styles ── */
+
+.header {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3rem;
+}
+
+/* Brand */
+.header__brand {
+  text-align: center;
+}
+
+.header__title {
+  font-family: "Inter", sans-serif;
+  font-size: 2.6rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #c084fc, #818cf8, #67e8f9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.25rem;
+}
+
+.header__title-icon {
+  display: inline-block;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.header__subtitle {
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin: 0;
+}
+
+/* Controls row */
+.header__controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 700px;
+}
+
+/* Search */
+.header__search-wrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.header__search-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 0.85rem;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.header__search {
+  width: 100%;
+  padding: 0.75rem 3rem 0.75rem 2.6rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header__search:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.header__search::placeholder {
+  color: var(--text-muted);
+}
+
+.header__search-clear {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.header__search-clear:hover {
+  color: var(--text);
+}
+
+/* Loading spinner inside search */
+.header__search-spinner {
+  position: absolute;
+  right: 38px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: #8b5cf6;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* Actions */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header__stat {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: "Inter", sans-serif;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.header__stat:hover {
+  transform: translateY(-1px);
+}
+
+.header__stat-icon {
+  font-size: 0.85rem;
+}
+
+.header__stat-count {
+  font-weight: 700;
+  font-size: 0.9rem;
+  min-width: 14px;
+  text-align: center;
+}
+
+.header__stat-count--liked {
+  color: #f43f5e;
+}
+
+.header__stat-count--disliked {
+  color: #64748b;
+}
+
+.header__theme-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header__theme-btn:hover {
+  transform: rotate(20deg) scale(1.08);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.2);
+}
+
+/* Result info bar */
+.header__result-info {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  animation: fadeSlideUp 0.3s ease;
+}
+
+.header__result-count {
+  font-weight: 700;
+  color: #8b5cf6;
+}
+
+.header__result-topic {
+  color: var(--text-muted);
+}
+
+/* Animations */
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.15) rotate(15deg);
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .header__title {
+    font-size: 1.8rem;
+  }
+
+  .header__controls {
+    flex-direction: column;
+  }
+
+  .header__search-wrap {
+    width: 100%;
+  }
+
+  .header__actions {
+    width: 100%;
+    justify-content: center;
+  }
+}

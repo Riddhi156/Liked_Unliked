@@ -1,0 +1,75 @@
+/* ── Global Reset & Theme System ── */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+/* ── CSS Custom Properties (Design Tokens) ── */
+:root {
+  /* Dark theme (default) */
+  --bg: #0f172a;
+  --bg-gradient-1: rgba(139, 92, 246, 0.12);
+  --bg-gradient-2: rgba(56, 189, 248, 0.08);
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-solid: rgba(30, 41, 59, 0.95);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+}
+
+/* ── Light Theme ── */
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-gradient-1: rgba(139, 92, 246, 0.06);
+  --bg-gradient-2: rgba(56, 189, 248, 0.04);
+  --surface: rgba(255, 255, 255, 0.85);
+  --surface-solid: rgba(255, 255, 255, 0.95);
+  --border: rgba(0, 0, 0, 0.08);
+  --text: #1e293b;
+  --text-muted: #64748b;
+}
+
+/* ── Base Reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, var(--bg-gradient-1) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, var(--bg-gradient-2) 0%, transparent 50%);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.4);
+  color: #fff;
+}
+
+/* Light theme adjustments for cards */
+[data-theme="light"] .card {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .card:hover {
+  box-shadow: 0 16px 40px rgba(139, 92, 246, 0.12);
+}
+
+[data-theme="light"] .card--liked:hover {
+  box-shadow: 0 16px 40px rgba(244, 63, 94, 0.12);
+}
+
+[data-theme="light"] .header__search {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .card__category {
+  background: rgba(139, 92, 246, 0.08);
+}

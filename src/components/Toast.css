@@ -1,0 +1,59 @@
+/* ── Toast Notification Styles ── */
+
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 14px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 1000;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.toast--visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast--liked {
+  background: rgba(244, 63, 94, 0.9);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.toast--unliked {
+  background: var(--surface-solid, rgba(51, 65, 85, 0.9));
+  color: var(--text, #f1f5f9);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+}
+
+.toast--disliked {
+  background: rgba(100, 116, 139, 0.9);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.toast__icon {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.toast__message {
+  letter-spacing: 0.01em;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
