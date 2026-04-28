@@ -4,14 +4,14 @@ import "./Header.css";
 /**
  * Header Component
  * ----------------
- * Displays app branding, search bar, stats (liked/disliked counts),
- * theme toggle, and result count info.
+ * Displays app branding, search bar, clickable stats
+ * (liked/disliked counts), theme toggle, and result info.
  *
  * Demonstrates:
  *  - Props & PropTypes
  *  - Event handling (onChange, onClick)
  *  - Conditional rendering
- *  - Dynamic UI based on search state
+ *  - Clickable stat counters to open panels
  */
 function Header({
   searchQuery,
@@ -24,6 +24,8 @@ function Header({
   isLoading,
   hasSearched,
   searchTopic,
+  onOpenLiked,
+  onOpenDisliked,
 }) {
   return (
     <header className="header" id="app-header">
@@ -65,22 +67,31 @@ function Header({
 
         {/* Stats & Theme toggle */}
         <div className="header__actions">
-          <div className="header__stat header__stat--liked" id="liked-counter">
+          <button
+            className="header__stat header__stat--liked"
+            id="liked-counter"
+            onClick={onOpenLiked}
+            title="View liked cards"
+          >
             <span className="header__stat-icon">❤️</span>
             <span className="header__stat-count header__stat-count--liked">
               {likedCount}
             </span>
-          </div>
+            <span className="header__stat-label">Liked</span>
+          </button>
 
-          <div
+          <button
             className="header__stat header__stat--disliked"
             id="disliked-counter"
+            onClick={onOpenDisliked}
+            title="View disliked cards"
           >
             <span className="header__stat-icon">👎</span>
             <span className="header__stat-count header__stat-count--disliked">
               {dislikedCount}
             </span>
-          </div>
+            <span className="header__stat-label">Disliked</span>
+          </button>
 
           <button
             className="header__theme-btn"
@@ -119,6 +130,8 @@ Header.propTypes = {
   isLoading: PropTypes.bool.isRequired,
   hasSearched: PropTypes.bool.isRequired,
   searchTopic: PropTypes.string.isRequired,
+  onOpenLiked: PropTypes.func.isRequired,
+  onOpenDisliked: PropTypes.func.isRequired,
 };
 
 export default Header;

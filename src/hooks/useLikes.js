@@ -4,63 +4,69 @@ import { useState, useEffect, useCallback } from "react";
  * Custom Hook: useLikes
  * ---------------------
  * Manages liked AND disliked items with localStorage persistence.
- * Like and dislike are mutually exclusive — liking a disliked item
- * removes the dislike, and vice-versa.
+ * Stores full card data so cards are viewable even after a new search.
+ * Like and dislike are mutually exclusive.
  *
  * Demonstrates:
- *  - useState for managing Sets of IDs
+ *  - useState for managing Maps of card data
  *  - useEffect for syncing state to localStorage
  *  - useCallback for memoized toggle functions
  *  - Custom hook pattern (reusable stateful logic)
  *
  * @param {string} storageKey — base localStorage key
- * @returns {{ toggleLike, toggleDislike, isLiked, isDisliked, likedCount, dislikedCount }}
+ * @returns {{ toggleLike, toggleDislike, isLiked, isDisliked, likedCount, dislikedCount, likedCards, dislikedCards, removeLiked, removeDisliked }}
  */
 function useLikes(storageKey = "react-card-gallery") {
-  // Initialize liked IDs from localStorage
-  const [likedIds, setLikedIds] = useState(() => {
+  // Store full card objects keyed by ID
+  const [likedCards, setLikedCards] = useState(() => {
     try {
       const stored = localStorage.getItem(`${storageKey}-likes`);
-      return stored ? new Set(JSON.parse(stored)) : new Set();
+      return stored ? new Map(JSON.parse(stored)) : new Map();
     } catch {
-      return new Set();
+      return new Map();
     }
   });
 
-  // Initialize disliked IDs from localStorage
-  const [dislikedIds, setDislikedIds] = useState(() => {
+  const [dislikedCards, setDislikedCards] = useState(() => {
     try {
       const stored = localStorage.getItem(`${storageKey}-dislikes`);
-      return stored ? new Set(JSON.parse(stored)) : new Set();
+      return stored ? new Map(JSON.parse(stored)) : new Map();
     } catch {
-      return new Set();
+      return new Map();
     }
   });
 
   // Sync likes to localStorage
   useEffect(() => {
-    localStorage.setItem(`${storageKey}-likes`, JSON.stringify([...likedIds]));
-  }, [likedIds, storageKey]);
+    localStorage.setItem(
+      `${storageKey}-likes`,
+      JSON.stringify([...likedCards.entries()])
+    );
+  }, [likedCards, storageKey]);
 
   // Sync dislikes to localStorage
   useEffect(() => {
     localStorage.setItem(
       `${storageKey}-dislikes`,
-      JSON.stringify([...dislikedIds])
+      JSON.stringify([...dislikedCards.entries()])
     );
-  }, [dislikedIds, storageKey]);
+  }, [dislikedCards, storageKey]);
 
-  // Toggle like — removes dislike if present
-  const toggleLike = useCallback((id) => {
-    setLikedIds((prev) => {
-      const next = new Set(prev);
+  /**
+   * Toggle like — stores full card data, removes from dislikes if present
+   * @param {number} id - card ID
+   * @param {object} cardData - full card object to store
+   */
+  const toggleLike = useCallback((id, cardData) => {
+    setLikedCards((prev) => {
+      const next = new Map(prev);
       if (next.has(id)) {
         next.delete(id);
       } else {
-        next.add(id);
-        // Remove from dislikes (mutually exclusive)
-        setDislikedIds((prevDislikes) => {
-          const nextDislikes = new Set(prevDislikes);
+        next.set(id, cardData);
+        // Remove from dislikes
+        setDislikedCards((prevDislikes) => {
+          const nextDislikes = new Map(prevDislikes);
           nextDislikes.delete(id);
           return nextDislikes;
         });
@@ -69,17 +75,21 @@ function useLikes(storageKey = "react-card-gallery") {
     });
   }, []);
 
-  // Toggle dislike — removes like if present
-  const toggleDislike = useCallback((id) => {
-    setDislikedIds((prev) => {
-      const next = new Set(prev);
+  /**
+   * Toggle dislike — stores full card data, removes from likes if present
+   * @param {number} id - card ID
+   * @param {object} cardData - full card object to store
+   */
+  const toggleDislike = useCallback((id, cardData) => {
+    setDislikedCards((prev) => {
+      const next = new Map(prev);
       if (next.has(id)) {
         next.delete(id);
       } else {
-        next.add(id);
-        // Remove from likes (mutually exclusive)
-        setLikedIds((prevLikes) => {
-          const nextLikes = new Set(prevLikes);
+        next.set(id, cardData);
+        // Remove from likes
+        setLikedCards((prevLikes) => {
+          const nextLikes = new Map(prevLikes);
           nextLikes.delete(id);
           return nextLikes;
         });
@@ -88,18 +98,41 @@ function useLikes(storageKey = "react-card-gallery") {
     });
   }, []);
 
-  const isLiked = useCallback((id) => likedIds.has(id), [likedIds]);
-  const isDisliked = useCallback((id) => dislikedIds.has(id), [dislikedIds]);
+  // Remove a single card from liked
+  const removeLiked = useCallback((id) => {
+    setLikedCards((prev) => {
+      const next = new Map(prev);
+      next.delete(id);
+      return next;
+    });
+  }, []);
+
+  // Remove a single card from disliked
+  const removeDisliked = useCallback((id) => {
+    setDislikedCards((prev) => {
+      const next = new Map(prev);
+      next.delete(id);
+      return next;
+    });
+  }, []);
+
+  const isLiked = useCallback((id) => likedCards.has(id), [likedCards]);
+  const isDisliked = useCallback((id) => dislikedCards.has(id), [dislikedCards]);
 
   return {
-    likedIds,
-    dislikedIds,
+    likedCards,
+    dislikedCards,
     toggleLike,
     toggleDislike,
     isLiked,
     isDisliked,
-    likedCount: likedIds.size,
-    dislikedCount: dislikedIds.size,
+    likedCount: likedCards.size,
+    dislikedCount: dislikedCards.size,
+    removeLiked,
+    removeDisliked,
+    // Helper to get arrays for rendering
+    likedList: [...likedCards.values()],
+    dislikedList: [...dislikedCards.values()],
   };
 }
 
